@@ -55,9 +55,9 @@
     }
     const config={
       arguments: [],
-      dataUrl:"Mobile/Build/CircuitRun-Mobile.data.unityweb",
-      frameworkUrl:"Mobile/Build/CircuitRun-Mobile.framework.js.unityweb",
-      codeUrl:"Mobile/Build/CircuitRun-Mobile.wasm.unityweb",
+      dataUrl:"Mobile/Build/CircuitRun-Mobile.data.unityweb?v=bcc9aae1f85d",
+      frameworkUrl:"Mobile/Build/CircuitRun-Mobile.framework.js.unityweb?v=b98a010decb6",
+      codeUrl:"Mobile/Build/CircuitRun-Mobile.wasm.unityweb?v=466a9b1a6dfe",
       streamingAssetsUrl:"StreamingAssets",
       companyName:"DefaultCompany",
       productName:"CircuitRun",
@@ -67,7 +67,7 @@
       autoSyncPersistentDataPath:true
     };
     const loader=document.createElement('script');
-    loader.src="Mobile/Build/CircuitRun-Mobile.loader.js";
+    loader.src="Mobile/Build/CircuitRun-Mobile.loader.js?v=17bc69cc5f1f";
     loader.onerror=()=>showError('Check your connection and reload.');
     loader.onload=()=>createUnityInstance(canvas,config,p=>{
       meter.value=p;
