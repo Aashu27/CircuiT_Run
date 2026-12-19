@@ -68,7 +68,14 @@
       meter.value=p;
       message.textContent='Loading game   '+Math.round(100*p)+'%';
     }).then(()=>{splash.hidden=true;canvas.focus({preventScroll:true})}).catch(showError);
-    document.body.appendChild(loader);
+    // Keep the existing Unity player for PCs, including touchscreen laptops.
+    const phoneOrTablet = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (phoneOrTablet) {
+      location.replace('mobile.html' + location.search + location.hash);
+    } else {
+      document.body.appendChild(loader);
+    }
   </script>
 </body>
 </html>

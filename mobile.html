@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1116">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Circuit Run</title>
+  <style>
+    * {box-sizing:border-box}
+    html,body {margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;
+      color:white;background:#0c1116;font:16px system-ui,sans-serif}
+    main {width:100%;height:100%;height:100dvh;position:relative;
+      padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+    canvas {display:block;width:100%;height:100%;outline:none;touch-action:none;user-select:none;
+      -webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+    section {position:absolute;inset:0;display:grid;place-content:center;background:#0c1116;padding:24px}
+    section[hidden] {display:none}
+    h1 {font-size:clamp(26px,7vw,54px);letter-spacing:.045em;line-height:1;
+      border-left:.16em solid #c2fd45;padding-left:.3em;margin:0 0 22px}
+    progress {width:100%;height:8px;accent-color:#c2fd45}
+    p {margin:12px 0 0;color:#d3dde5;max-width:30em;overflow-wrap:anywhere}
+    button {font:inherit;font-weight:bold;border:0;padding:14px;color:#0c1116;background:#c2fd45;margin-top:18px}
+    #tilt-start {position:fixed;z-index:2;margin:0;padding:0;touch-action:manipulation;
+      user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+    #tilt-start:disabled {background:#202930;color:#e3e9ee}
+  </style>
+</head>
+<body>
+  <main>
+    <canvas id="unity-canvas" tabindex="0" aria-label="Circuit Run racing game"></canvas>
+    <section id="splash" role="status">
+      <h1>CIRCUIT RUN</h1>
+      <progress max="1" value="0" aria-label="Loading game"></progress>
+      <p>Starting the engine…</p>
+      <button hidden onclick="location.reload()">Try again</button>
+    </section>
+  </main>
+  <button id="tilt-start" type="button" hidden>Start with tilt</button>
+  <script src="Mobile/circuit-tilt.js"></script>
+  <script>
+    const canvas=document.getElementById('unity-canvas');
+    const splash=document.getElementById('splash');
+    const message=splash.querySelector('p');
+    const meter=splash.querySelector('progress');
+    const mobile=navigator.maxTouchPoints>0 && (matchMedia('(pointer: coarse)').matches ||
+      /Android|iPhone|iPad|iPod/i.test(navigator.userAgent));
+    canvas.addEventListener('contextmenu',e=>e.preventDefault());
+    function showError(error) {
+      console.error(error);
+      splash.hidden=false;
+      meter.hidden=true;
+      message.textContent='Could not start the game. '+String(error);
+      splash.querySelector('button').hidden=false;
+    }
+    const config={
+      arguments: [],
+      dataUrl:"Mobile/Build/CircuitRun-Mobile.data.unityweb",
+      frameworkUrl:"Mobile/Build/CircuitRun-Mobile.framework.js.unityweb",
+      codeUrl:"Mobile/Build/CircuitRun-Mobile.wasm.unityweb",
+      streamingAssetsUrl:"StreamingAssets",
+      companyName:"DefaultCompany",
+      productName:"CircuitRun",
+      productVersion:"1.0",
+      devicePixelRatio: Math.min(window.devicePixelRatio||1,mobile?1.5:2),
+      matchWebGLToCanvasSize:true,
+      autoSyncPersistentDataPath:true
+    };
+    const loader=document.createElement('script');
+    loader.src="Mobile/Build/CircuitRun-Mobile.loader.js";
+    loader.onerror=()=>showError('Check your connection and reload.');
+    loader.onload=()=>createUnityInstance(canvas,config,p=>{
+      meter.value=p;
+      message.textContent='Loading game   '+Math.round(100*p)+'%';
+    }).then(()=>{splash.hidden=true;canvas.focus({preventScroll:true})}).catch(showError);
+    document.body.appendChild(loader);
+  </script>
+</body>
+</html>
