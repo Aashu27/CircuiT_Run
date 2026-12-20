@@ -50,9 +50,9 @@
     }
     const config={
       arguments: [],
-      dataUrl:"Build/CircuitRun-Mobile.data.unityweb",
-      frameworkUrl:"Build/CircuitRun-Mobile.framework.js.unityweb",
-      codeUrl:"Build/CircuitRun-Mobile.wasm.unityweb",
+      dataUrl:"Build/CircuitRun-Mobile.data.unityweb?v=841f32295a23",
+      frameworkUrl:"Build/CircuitRun-Mobile.framework.js.unityweb?v=5638ce8ba0e2",
+      codeUrl:"Build/CircuitRun-Mobile.wasm.unityweb?v=5bda534c3977",
       streamingAssetsUrl:"StreamingAssets",
       companyName:"DefaultCompany",
       productName:"CircuitRun",
@@ -62,7 +62,7 @@
       autoSyncPersistentDataPath:true
     };
     const loader=document.createElement('script');
-    loader.src="Build/CircuitRun-Mobile.loader.js";
+    loader.src="Build/CircuitRun-Mobile.loader.js?v=06e4339052ce";
     loader.onerror=()=>showError('Check your connection and reload.');
     loader.onload=()=>createUnityInstance(canvas,config,p=>{
       meter.value=p;
@@ -72,7 +72,9 @@
     const phoneOrTablet = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     if (phoneOrTablet) {
-      location.replace('mobile.html' + location.search + location.hash);
+      const target = new URL('mobile.html' + location.search + location.hash, location.href);
+      target.searchParams.set('v', 'ccc8f8749a');
+      location.replace(target.href);
     } else {
       document.body.appendChild(loader);
     }
